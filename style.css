@@ -175,10 +175,10 @@ h1 {
 
 /* ---------- filtry ---------- */
 .filtry {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    align-items: flex-end;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 16px;
+    align-items: end;
     background-color: var(--kolor-panelu);
     border: 1px solid var(--kolor-ramki);
     border-radius: var(--promien);
@@ -190,6 +190,23 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 4px;
+}
+
+/* pola w pasku filtrów rozciągają się równo i zawijają na wąskim ekranie */
+.filtry .pole {
+    min-width: 0;
+}
+
+.filtry .przycisk {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: start;
+}
+
+.filtry select,
+.filtry input {
+    width: 100%;
+    min-width: 0;
 }
 
 .pole label,
@@ -220,7 +237,10 @@ textarea:focus {
 }
 
 .licznik {
-    margin-left: auto;
+    margin: 0;
+    text-align: right;
+    grid-row: 2;
+    grid-column: 2 / -1;
     color: var(--kolor-wyciszony);
     font-size: 14px;
 }
@@ -414,6 +434,15 @@ textarea:focus {
 
 /* ---------- wąski ekran ---------- */
 @media (max-width: 720px) {
+    .filtry {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .licznik {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+
     .naglowek__pasek {
         padding: 14px 16px;
         gap: 12px;

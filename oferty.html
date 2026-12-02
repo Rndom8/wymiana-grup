@@ -16,6 +16,12 @@
 
         <form class="filtry" id="filtry" role="search" aria-label="Filtrowanie ofert">
             <div class="pole">
+                <label for="filtr-szukaj">Szukaj</label>
+                <input type="search" id="filtr-szukaj" name="szukaj"
+                       placeholder="np. programowanie albo Kowalska">
+            </div>
+
+            <div class="pole">
                 <label for="filtr-przedmiot">Przedmiot</label>
                 <select id="filtr-przedmiot" name="przedmiot">
                     <option value="">wszystkie przedmioty</option>
@@ -56,6 +62,7 @@
 
         const listaEl = document.getElementById('lista');
         const licznikEl = document.getElementById('licznik');
+        const filtrSzukaj = document.getElementById('filtr-szukaj');
         const filtrPrzedmiot = document.getElementById('filtr-przedmiot');
         const filtrDzien = document.getElementById('filtr-dzien');
         const filtrStatus = document.getElementById('filtr-status');
@@ -103,12 +110,15 @@
         }
 
         function odswiez() {
+            const szukaj = filtrSzukaj.value.trim().toLowerCase();
             const przedmiot = filtrPrzedmiot.value;
             const dzien = filtrDzien.value;
             const status = filtrStatus.value;
 
             const widoczne = oferty.filter(function (o) {
-                return (!przedmiot || o.przedmiot === przedmiot) &&
+                const tekst = (o.przedmiot + ' ' + o.osoba + ' ' + o.prowadzacy).toLowerCase();
+                return (!szukaj || tekst.includes(szukaj)) &&
+                       (!przedmiot || o.przedmiot === przedmiot) &&
                        (!dzien || o.dzien === dzien) &&
                        (!status || o.status === status);
             });
@@ -128,7 +138,10 @@
             pole.addEventListener('change', odswiez);
         });
 
+        filtrSzukaj.addEventListener('input', odswiez);
+
         document.getElementById('wyczysc').addEventListener('click', function () {
+            filtrSzukaj.value = '';
             filtrPrzedmiot.value = '';
             filtrDzien.value = '';
             filtrStatus.value = '';
