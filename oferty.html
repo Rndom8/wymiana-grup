@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -11,9 +10,9 @@
 
     <header>
         <h1>Wymiana grup</h1>
-        <nav>
+        <nav aria-label="Nawigacja główna">
             <a href="index.html">Start</a>
-            <a href="oferty.html">Oferty wymiany</a>
+            <a href="oferty.html" aria-current="page">Oferty wymiany</a>
             <a href="formularz.html">Dodaj ofertę</a>
             <a href="moje-oferty.html">Moje oferty</a>
         </nav>
@@ -32,11 +31,15 @@
                 id="szukaj"
                 placeholder="Np. Programowanie obiektowe"
             >
+            <label class="checkbox-label" for="tylko-aktualne">
+                <input type="checkbox" id="tylko-aktualne" checked>
+                Pokaż tylko aktualne oferty
+            </label>
         </section>
 
         <section>
             <h2>Dostępne oferty</h2>
-            <p id="liczba-ofert"></p>
+            <p id="liczba-ofert" aria-live="polite"></p>
             <div id="lista-ofert" class="menu">
                 Ładowanie ofert...
             </div>
