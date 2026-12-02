@@ -1,4 +1,3 @@
-
 [
   {
     "id": 1,
@@ -153,6 +152,7 @@
     "szukanyTermin": "Poniedziałek 15:15–17:00",
     "sala": "215",
     "kontakt": "magda@example.com",
-    "status": "aktualna"
+    "status": "aktualna",
+    "doplata": 0
   }
 ]
