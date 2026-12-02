@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferty wymiany – Wymiana grup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Wymiana grup</h1>
+        <nav>
+            <a href="index.html">Start</a>
+            <a href="oferty.html">Oferty wymiany</a>
+            <a href="formularz.html">Dodaj ofertę</a>
+            <a href="moje-oferty.html">Moje oferty</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Znajdź dogodny termin zajęć</h2>
+            <p>Przeglądaj dostępne oferty wymiany grup zajęciowych.</p>
+        </section>
+
+        <section class="filters">
+            <label for="szukaj">Wyszukaj przedmiot:</label>
+            <input
+                type="text"
+                id="szukaj"
+                placeholder="Np. Programowanie obiektowe"
+            >
+        </section>
+
+        <section>
+            <h2>Dostępne oferty</h2>
+            <p id="liczba-ofert"></p>
+            <div id="lista-ofert" class="menu">
+                Ładowanie ofert...
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projekt studencki – Wymiana miejsc w grupach zajęciowych</p>
+    </footer>
+
+    <script src="js/oferty.js"></script>
+</body>
+</html>
