@@ -1,50 +1,41 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wymiana grup</title>
+    <title>Wymiana grup — start</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Wymiana grup</h1>
-        <nav>
-            <a href="index.html">Start</a>
-            <a href="#oferty">Oferty wymiany</a>
-            <a href="#moje">Moje oferty</a>
-        </nav>
-    </header>
+    <header id="naglowek"></header>
 
     <main>
-        <section class="welcome">
-            <h2>Witaj w aplikacji!</h2>
-            <p>Znajdź dogodny termin zajęć lub zaproponuj wymianę grupy.</p>
-        </section>
+        <h1>Znajdź osobę, która chce zamienić się grupą</h1>
+        <p class="podtytul">
+            Twoja grupa ćwiczeniowa lub laboratoryjna koliduje z innym przedmiotem? Przejrzyj oferty
+            studentów z tego samego przedmiotu i ustal wymianę bezpośrednio — bez pytań na grupowych czatach.
+        </p>
 
-        <section class="menu">
-            <a href="#oferty" class="tile">
+        <div class="punkty">
+            <a class="punkt punkt--glowny" href="oferty.html">
                 <h2>Znajdź wymianę</h2>
-                <p>Przeglądaj dostępne oferty wymiany grup.</p>
+                <p>Filtruj oferty po przedmiocie i dniu, a potem otwórz szczegóły wybranej oferty.</p>
             </a>
 
-            <a href="#dodaj" class="tile">
+            <a class="punkt" href="formularz.html">
                 <h2>Dodaj ofertę</h2>
-                <p>Zaprezentuj swoją propozycję wymiany.</p>
+                <p>Wystaw własną ofertę: podaj obecną grupę, grupę docelową i kontakt.</p>
             </a>
-
-            <a href="#moje" class="tile">
-                <h2>Moje oferty</h2>
-                <p>Zarządzaj swoimi ofertami.</p>
-            </a>
-        </section>
+        </div>
     </main>
 
-    <footer>
-        <p>Projekt studencki – Wymiana miejsc w grupach zajęciowych</p>
-    </footer>
+    <footer id="stopka"></footer>
+
+    <script src="js/wspolne.js"></script>
+    <script>
+        renderujRamy('start');
+    </script>
 
 </body>
 </html>

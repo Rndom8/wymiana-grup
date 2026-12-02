@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szczegóły oferty — Wymiana grup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="naglowek"></header>
+
+    <main>
+        <nav class="okruszki" aria-label="Ścieżka nawigacji">
+            <a href="index.html">Start</a> › <a href="oferty.html">Oferty wymiany</a> ›
+            <span aria-current="page">Oferta <span id="numer-oferty">—</span></span>
+        </nav>
+
+        <div id="tresc">
+            <p class="podtytul">Wczytywanie oferty…</p>
+        </div>
+    </main>
+
+    <footer id="stopka"></footer>
+
+    <script src="js/wspolne.js"></script>
+    <script>
+        renderujRamy('oferty');
+
+        const trescEl = document.getElementById('tresc');
+        const numerEl = document.getElementById('numer-oferty');
+
+        function idZZapytania() {
+            return new URLSearchParams(window.location.search).get('id');
+        }
+
+        function widokOferty(o) {
+            const zero = o.wolne_miejsca === 0
+                ? ' <span class="znacznik znacznik--zero">brak wolnych miejsc</span>'
+                : '';
+            const klasaStatusu = o.status === 'aktualna' ? 'znacznik--aktualna' : 'znacznik--zamknieta';
+
+            document.title = o.przedmiot + ' — Wymiana grup';
+            numerEl.textContent = o.id;
+
+            return '<h1>' + bezpiecznie(o.przedmiot) + '</h1>' +
+                '<p class="podtytul">Oferta ' + o.id + ' · dodana ' + dataPL(o.data_dodania) +
+                    ' · <span class="znacznik ' + klasaStatusu + '">' + bezpiecznie(o.status) +
+                    '</span>' + zero + '</p>' +
+
+                '<div class="karta">' +
+                    '<table class="tabela-danych">' +
+                        '<tr><th>Grupa obecna</th><td><strong>' + bezpiecznie(o.grupa_obecna) +
+                            '</strong> · ' + bezpiecznie(o.termin_obecny) + ', s. ' + bezpiecznie(o.sala) + '</td></tr>' +
+                        '<tr><th>Grupa szukana</th><td><strong>' + bezpiecznie(o.grupa_szukana) +
+                            '</strong> · ' + bezpiecznie(o.termin_szukany) + '</td></tr>' +
+                        '<tr><th>Prowadzący</th><td>' + bezpiecznie(o.prowadzacy) + '</td></tr>' +
+                        '<tr><th>Osoba oferująca</th><td>' + bezpiecznie(o.osoba) + '</td></tr>' +
+                        '<tr><th>Kontakt</th><td><a href="mailto:' + bezpiecznie(o.kontakt) + '">' +
+                            bezpiecznie(o.kontakt) + '</a></td></tr>' +
+                        '<tr><th>Wolne miejsca w grupie</th><td>' + o.wolne_miejsca + '</td></tr>' +
+                    '</table>' +
+
+                    '<div class="akcje">' +
+                        '<a class="przycisk" href="formularz.html?oferta=' + o.id + '">Zaproponuj wymianę</a>' +
+                        '<a class="przycisk przycisk--drugorzedny" href="oferty.html">Wróć do listy ofert</a>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        function widokBledu(tekst) {
+            numerEl.textContent = '—';
+            trescEl.innerHTML = '<div class="karta"><h1>Nie znaleziono oferty</h1>' +
+                '<p class="podtytul">' + bezpiecznie(tekst) + '</p>' +
+                '<div class="akcje"><a class="przycisk" href="oferty.html">Przejdź do listy ofert</a></div></div>';
+        }
+
+        const id = idZZapytania();
+
+        if (!id) {
+            widokBledu('Brak numeru oferty w adresie. Wybierz ofertę z listy.');
+        } else {
+            wczytajDane().then(function (dane) {
+                const oferta = dane.find(function (o) { return String(o.id) === String(id); });
+                if (!oferta) {
+                    widokBledu('Oferta numer ' + id + ' nie istnieje w pliku danych.');
+                    return;
+                }
+                trescEl.innerHTML = widokOferty(oferta);
+            }).catch(function (blad) {
+                widokBledu(blad.message);
+            });
+        }
+    </script>
+
+</body>
+</html>

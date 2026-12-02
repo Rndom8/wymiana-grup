@@ -1,3 +1,22 @@
+/* ============================================================
+   Wymiana grup - wspólne ramy graficzne (jeden plik dla wszystkich ekranów)
+   Kolory, kroje pisma i odstępy ustawia się TYLKO tutaj.
+   ============================================================ */
+:root {
+    --kolor-glowny: #1d4ed8;
+    --kolor-glowny-ciemny: #1739a6;
+    --kolor-tekstu: #1b1b1b;
+    --kolor-tla: #f4f4f4;
+    --kolor-panelu: #ffffff;
+    --kolor-ramki: #d5d5d5;
+    --kolor-wyciszony: #5c5c5c;
+    --kolor-bladu: #b00020;
+    --kolor-sukcesu: #146c2e;
+    --kroj-pisma: "Segoe UI", Arial, sans-serif;
+    --promien: 10px;
+    --cien: 0 1px 2px rgba(0, 0, 0, 0.08);
+    --szerokosc: 1000px;
+}
 
 * {
     box-sizing: border-box;
@@ -6,78 +25,429 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    color: #222;
+    font-family: var(--kroj-pisma);
+    background-color: var(--kolor-tla);
+    color: var(--kolor-tekstu);
+    line-height: 1.5;
 }
 
-header {
+/* ---------- nagłówek i nawigacja (te same na każdym ekranie) ---------- */
+.naglowek {
     background-color: #222;
-    color: white;
-    padding: 20px 40px;
+    color: #fff;
 }
 
-header h1 {
-    margin-bottom: 15px;
-}
-
-nav {
+.naglowek__pasek {
+    max-width: var(--szerokosc);
+    margin: 0 auto;
+    padding: 16px 20px;
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 24px;
     flex-wrap: wrap;
 }
 
-nav a {
-    color: white;
+.logo {
+    color: #fff;
     text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
 }
 
-nav a:hover {
-    text-decoration: underline;
+.nawigacja {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
+.nawigacja a {
+    color: #d8d8d8;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.nawigacja a:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.nawigacja a.aktywny {
+    background-color: #fff;
+    color: #111;
+    font-weight: 600;
+}
+
+/* ---------- treść ---------- */
 main {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 20px;
+    max-width: var(--szerokosc);
+    margin: 32px auto;
+    padding: 0 20px 40px;
 }
 
-.welcome {
+.stopka {
     text-align: center;
-    margin-bottom: 40px;
+    padding: 24px;
+    color: var(--kolor-wyciszony);
+    font-size: 13px;
 }
 
-.welcome h2 {
-    margin-bottom: 15px;
+h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
 }
 
-.menu {
+.podtytul {
+    color: var(--kolor-wyciszony);
+    margin-bottom: 28px;
+    max-width: 680px;
+}
+
+/* ---------- ekran startowy: punkty startowe ---------- */
+.punkty {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 20px;
 }
 
-.tile {
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
+.punkt {
+    display: block;
+    background-color: var(--kolor-panelu);
+    border: 1px solid var(--kolor-ramki);
+    border-radius: var(--promien);
+    padding: 24px;
     text-decoration: none;
-    color: #222;
-    border: 1px solid #ddd;
-    transition: 0.2s;
+    color: var(--kolor-tekstu);
+    box-shadow: var(--cien);
 }
 
-.tile:hover {
-    transform: translateY(-4px);
-    border-color: #555;
+.punkt:hover {
+    border-color: #999;
 }
 
-.tile h2 {
-    margin-bottom: 15px;
+.punkt h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #666;
+.punkt p {
+    color: var(--kolor-wyciszony);
+    font-size: 14px;
+}
+
+.punkt--glowny {
+    border: 2px solid var(--kolor-glowny);
+}
+
+.punkt--glowny h2 {
+    color: var(--kolor-glowny);
+}
+
+/* ---------- przyciski ---------- */
+.przycisk {
+    display: inline-block;
+    border: 1px solid var(--kolor-glowny);
+    background-color: var(--kolor-glowny);
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.przycisk:hover {
+    background-color: var(--kolor-glowny-ciemny);
+}
+
+.przycisk--drugorzedny {
+    background-color: transparent;
+    color: var(--kolor-tekstu);
+    border-color: #9a9a9a;
+    font-weight: 400;
+}
+
+.przycisk--drugorzedny:hover {
+    background-color: #ececec;
+}
+
+/* ---------- filtry ---------- */
+.filtry {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    background-color: var(--kolor-panelu);
+    border: 1px solid var(--kolor-ramki);
+    border-radius: var(--promien);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.pole {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pole label,
+.etykieta {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+select,
+input,
+textarea {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 9px 10px;
+    border: 1px solid #9a9a9a;
+    border-radius: 6px;
+    background-color: #fff;
+    color: var(--kolor-tekstu);
+    min-width: 180px;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--kolor-glowny);
+    outline-offset: 1px;
+}
+
+.licznik {
+    margin-left: auto;
+    color: var(--kolor-wyciszony);
+    font-size: 14px;
+}
+
+/* ---------- lista ofert ---------- */
+.lista {
+    background-color: var(--kolor-panelu);
+    border: 1px solid var(--kolor-ramki);
+    border-radius: var(--promien);
+    overflow: hidden;
+}
+
+.oferta {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border-bottom: 1px solid #e6e6e6;
+    text-decoration: none;
+    color: var(--kolor-tekstu);
+}
+
+.oferta:last-child {
+    border-bottom: none;
+}
+
+.oferta:hover {
+    background-color: #f7f9ff;
+}
+
+.awatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex: 0 0 44px;
+    object-fit: cover;
+    background-color: #e3e6ef;
+}
+
+.awatar--skrot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #3b4668;
+    font-size: 15px;
+}
+
+.oferta__tresc {
+    flex: 1;
+    min-width: 0;
+}
+
+.oferta__tytul {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    overflow-wrap: anywhere;
+}
+
+.oferta__grupy {
+    display: block;
+    font-weight: 600;
+    color: var(--kolor-glowny);
+}
+
+.oferta__meta {
+    display: block;
+    color: var(--kolor-wyciszony);
+    font-size: 14px;
+}
+
+.znacznik {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+}
+
+.znacznik--aktualna {
+    color: var(--kolor-sukcesu);
+}
+
+.znacznik--zamknieta {
+    color: var(--kolor-wyciszony);
+}
+
+.znacznik--zero {
+    color: var(--kolor-bladu);
+}
+
+/* ---------- szczegóły ---------- */
+.karta {
+    background-color: var(--kolor-panelu);
+    border: 1px solid var(--kolor-ramki);
+    border-radius: var(--promien);
+    padding: 24px;
+    box-shadow: var(--cien);
+}
+
+.okruszki {
+    font-size: 14px;
+    color: var(--kolor-wyciszony);
+    margin-bottom: 16px;
+}
+
+.okruszki a {
+    color: var(--kolor-glowny);
+}
+
+.tabela-danych {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+}
+
+.tabela-danych th,
+.tabela-danych td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.tabela-danych th {
+    width: 220px;
+    color: #333;
+    font-weight: 600;
+}
+
+.akcje {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+/* ---------- formularz ---------- */
+.formularz {
+    background-color: var(--kolor-panelu);
+    border: 1px solid var(--kolor-ramki);
+    border-radius: var(--promien);
+    padding: 24px;
+    max-width: 640px;
+}
+
+.formularz .pole {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.formularz select,
+.formularz input,
+.formularz textarea {
+    width: 100%;
+}
+
+.wymagane {
+    color: var(--kolor-bladu);
+}
+
+.podpowiedz {
+    font-size: 13px;
+    color: var(--kolor-wyciszony);
+}
+
+.blad {
+    color: var(--kolor-bladu);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.blad:empty {
+    display: none;
+}
+
+.komunikat {
+    background-color: #eef6ee;
+    border: 1px solid #b9d8bd;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--kolor-sukcesu);
+    margin-bottom: 20px;
+}
+
+/* ---------- wąski ekran ---------- */
+@media (max-width: 720px) {
+    .naglowek__pasek {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    .nawigacja a {
+        padding: 10px 12px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    main {
+        margin-top: 20px;
+    }
+
+    .oferta {
+        padding: 14px;
+    }
+
+    .licznik {
+        margin-left: 0;
+    }
+
+    .tabela-danych th {
+        width: auto;
+        display: block;
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .tabela-danych td {
+        display: block;
+        padding-top: 2px;
+    }
 }

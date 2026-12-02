@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferty wymiany — Wymiana grup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="naglowek"></header>
+
+    <main>
+        <h1>Oferty wymiany</h1>
+        <p class="podtytul">Wszystkie oferty z pliku danych. Wybierz ofertę, żeby zobaczyć szczegóły i kontakt.</p>
+
+        <form class="filtry" id="filtry" role="search" aria-label="Filtrowanie ofert">
+            <div class="pole">
+                <label for="filtr-przedmiot">Przedmiot</label>
+                <select id="filtr-przedmiot" name="przedmiot">
+                    <option value="">wszystkie przedmioty</option>
+                </select>
+            </div>
+
+            <div class="pole">
+                <label for="filtr-dzien">Dzień zajęć</label>
+                <select id="filtr-dzien" name="dzien">
+                    <option value="">wszystkie dni</option>
+                </select>
+            </div>
+
+            <div class="pole">
+                <label for="filtr-status">Status</label>
+                <select id="filtr-status" name="status">
+                    <option value="">wszystkie</option>
+                    <option value="aktualna">aktualna</option>
+                    <option value="zamknięta">zamknięta</option>
+                </select>
+            </div>
+
+            <button type="button" class="przycisk przycisk--drugorzedny" id="wyczysc">Wyczyść filtry</button>
+
+            <p class="licznik" id="licznik" aria-live="polite"></p>
+        </form>
+
+        <div class="lista" id="lista">
+            <p style="padding: 18px;">Wczytywanie ofert…</p>
+        </div>
+    </main>
+
+    <footer id="stopka"></footer>
+
+    <script src="js/wspolne.js"></script>
+    <script>
+        renderujRamy('oferty');
+
+        const listaEl = document.getElementById('lista');
+        const licznikEl = document.getElementById('licznik');
+        const filtrPrzedmiot = document.getElementById('filtr-przedmiot');
+        const filtrDzien = document.getElementById('filtr-dzien');
+        const filtrStatus = document.getElementById('filtr-status');
+
+        let oferty = [];
+
+        function wypelnijFiltry() {
+            const przedmioty = [...new Set(oferty.map(o => o.przedmiot))].sort();
+            const dni = [...new Set(oferty.map(o => o.dzien))];
+
+            przedmioty.forEach(function (nazwa) {
+                const opcja = document.createElement('option');
+                opcja.value = nazwa;
+                opcja.textContent = nazwa;
+                filtrPrzedmiot.appendChild(opcja);
+            });
+
+            dni.forEach(function (nazwa) {
+                const opcja = document.createElement('option');
+                opcja.value = nazwa;
+                opcja.textContent = nazwa;
+                filtrDzien.appendChild(opcja);
+            });
+        }
+
+        function wierszOferty(o) {
+            const zero = o.wolne_miejsca === 0
+                ? ' <span class="znacznik znacznik--zero">0 wolnych miejsc</span>'
+                : '';
+            const klasaStatusu = o.status === 'aktualna' ? 'znacznik--aktualna' : 'znacznik--zamknieta';
+
+            return '<a class="oferta" href="oferta.html?id=' + o.id + '">' +
+                awatar(o) +
+                '<span class="oferta__tresc">' +
+                    '<span class="oferta__tytul">' + bezpiecznie(o.przedmiot) + '</span>' +
+                    '<span class="oferta__grupy">' + bezpiecznie(o.grupa_obecna) + ' → ' +
+                        bezpiecznie(o.grupa_szukana) + '</span>' +
+                    '<span class="oferta__meta">' + bezpiecznie(o.termin_obecny) + ' · s. ' +
+                        bezpiecznie(o.sala) + ' · ' + bezpiecznie(o.osoba) + ' · ' +
+                        bezpiecznie(o.prowadzacy) + '</span>' +
+                '</span>' +
+                '<span><span class="znacznik ' + klasaStatusu + '">' + bezpiecznie(o.status) +
+                    '</span>' + zero + '</span>' +
+            '</a>';
+        }
+
+        function odswiez() {
+            const przedmiot = filtrPrzedmiot.value;
+            const dzien = filtrDzien.value;
+            const status = filtrStatus.value;
+
+            const widoczne = oferty.filter(function (o) {
+                return (!przedmiot || o.przedmiot === przedmiot) &&
+                       (!dzien || o.dzien === dzien) &&
+                       (!status || o.status === status);
+            });
+
+            licznikEl.textContent = widoczne.length + ' z ' + oferty.length + ' ofert';
+
+            if (widoczne.length === 0) {
+                listaEl.innerHTML = '<p style="padding: 18px;">Brak ofert spełniających wybrane kryteria. ' +
+                    'Zmień filtry albo <a href="formularz.html">dodaj własną ofertę</a>.</p>';
+                return;
+            }
+
+            listaEl.innerHTML = widoczne.map(wierszOferty).join('');
+        }
+
+        [filtrPrzedmiot, filtrDzien, filtrStatus].forEach(function (pole) {
+            pole.addEventListener('change', odswiez);
+        });
+
+        document.getElementById('wyczysc').addEventListener('click', function () {
+            filtrPrzedmiot.value = '';
+            filtrDzien.value = '';
+            filtrStatus.value = '';
+            odswiez();
+        });
+
+        wczytajDane().then(function (dane) {
+            oferty = dane;
+            wypelnijFiltry();
+            odswiez();
+        }).catch(function (blad) {
+            listaEl.innerHTML = '';
+            pokazBlad(blad.message);
+        });
+    </script>
+
+</body>
+</html>

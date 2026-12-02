@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodaj ofertę — Wymiana grup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="naglowek"></header>
+
+    <main>
+        <nav class="okruszki" aria-label="Ścieżka nawigacji">
+            <a href="index.html">Start</a> › <a href="oferty.html">Oferty wymiany</a> ›
+            <span aria-current="page">Dodaj ofertę</span>
+        </nav>
+
+        <h1>Dodaj ofertę wymiany</h1>
+        <p class="podtytul">Podaj, w której grupie jesteś i do której chcesz przejść. Pola oznaczone
+            <span class="wymagane">*</span> są obowiązkowe.</p>
+
+        <div id="komunikat"></div>
+
+        <form class="formularz" id="formularz" novalidate>
+            <div class="pole">
+                <label for="przedmiot">Przedmiot <span class="wymagane">*</span></label>
+                <select id="przedmiot" name="przedmiot" required>
+                    <option value="">— wybierz przedmiot —</option>
+                </select>
+                <p class="blad" id="blad-przedmiot"></p>
+            </div>
+
+            <div class="pole">
+                <label for="grupa-obecna">Twoja obecna grupa <span class="wymagane">*</span></label>
+                <select id="grupa-obecna" name="grupa_obecna" required>
+                    <option value="">— wybierz grupę —</option>
+                </select>
+                <p class="blad" id="blad-grupa-obecna"></p>
+            </div>
+
+            <div class="pole">
+                <label for="grupa-szukana">Grupa, do której chcesz przejść <span class="wymagane">*</span></label>
+                <select id="grupa-szukana" name="grupa_szukana" required>
+                    <option value="">— wybierz grupę —</option>
+                </select>
+                <p class="blad" id="blad-grupa-szukana"></p>
+            </div>
+
+            <div class="pole">
+                <label for="termin">Termin zajęć</label>
+                <input id="termin" name="termin" type="text" readonly
+                       value="wybierz przedmiot i grupy — termin uzupełni się sam">
+                <p class="podpowiedz">Termin jest wyliczany z planu, więc nie da się go wpisać błędnie.</p>
+            </div>
+
+            <div class="pole">
+                <label for="kontakt">Kontakt (e-mail) <span class="wymagane">*</span></label>
+                <input id="kontakt" name="kontakt" type="email" required
+                       placeholder="imie.nazwisko@student.uken.krakow.pl">
+                <p class="blad" id="blad-kontakt"></p>
+            </div>
+
+            <div class="akcje">
+                <button type="submit" class="przycisk">Dodaj ofertę</button>
+                <a class="przycisk przycisk--drugorzedny" href="oferty.html">Anuluj</a>
+            </div>
+        </form>
+    </main>
+
+    <footer id="stopka"></footer>
+
+    <script src="js/wspolne.js"></script>
+    <script>
+        renderujRamy('formularz');
+
+        const GRUPY = ['LB1-1', 'LB1-2', 'LB1-3', 'LB1-4', 'LB2-1', 'LB2-2', 'LB2-3', 'LB2-4'];
+
+        const formularz = document.getElementById('formularz');
+        const polePrzedmiot = document.getElementById('przedmiot');
+        const poleObecna = document.getElementById('grupa-obecna');
+        const poleSzukana = document.getElementById('grupa-szukana');
+        const poleTermin = document.getElementById('termin');
+        const poleKontakt = document.getElementById('kontakt');
+        const komunikatEl = document.getElementById('komunikat');
+
+        let ofertaZrodlowa = null;
+
+        function dodajOpcje(select, wartosci) {
+            wartosci.forEach(function (wartosc) {
+                const opcja = document.createElement('option');
+                opcja.value = wartosc;
+                opcja.textContent = wartosc;
+                select.appendChild(opcja);
+            });
+        }
+
+        function pokazBladPola(idPola, tekst) {
+            document.getElementById(idPola).textContent = tekst;
+        }
+
+        function wyczyscBledy() {
+            ['blad-przedmiot', 'blad-grupa-obecna', 'blad-grupa-szukana', 'blad-kontakt']
+                .forEach(function (id) { pokazBladPola(id, ''); });
+            komunikatEl.innerHTML = '';
+        }
+
+        function odswiezTermin() {
+            if (ofertaZrodlowa && poleSzukana.value === ofertaZrodlowa.grupa_szukana &&
+                poleObecna.value === ofertaZrodlowa.grupa_obecna) {
+                poleTermin.value = ofertaZrodlowa.termin_obecny + ' → ' + ofertaZrodlowa.termin_szukany;
+                return;
+            }
+            if (polePrzedmiot.value && poleObecna.value && poleSzukana.value) {
+                poleTermin.value = 'termin pobrany z planu dla grup: ' +
+                    poleObecna.value + ' → ' + poleSzukana.value;
+                return;
+            }
+            poleTermin.value = 'wybierz przedmiot i grupy — termin uzupełni się sam';
+        }
+
+        function waliduj() {
+            wyczyscBledy();
+            let poprawnie = true;
+
+            if (!polePrzedmiot.value) {
+                pokazBladPola('blad-przedmiot', 'Wybierz przedmiot z listy.');
+                poprawnie = false;
+            }
+
+            if (!poleObecna.value) {
+                pokazBladPola('blad-grupa-obecna', 'Wybierz grupę, w której teraz jesteś.');
+                poprawnie = false;
+            }
+
+            if (!poleSzukana.value) {
+                pokazBladPola('blad-grupa-szukana', 'Wybierz grupę, do której chcesz przejść.');
+                poprawnie = false;
+            } else if (poleSzukana.value === poleObecna.value) {
+                pokazBladPola('blad-grupa-szukana',
+                    'Wybierz inną grupę niż obecna. Dostępne są wszystkie grupy poza ' +
+                    poleObecna.value + '.');
+                poprawnie = false;
+            }
+
+            const kontakt = poleKontakt.value.trim();
+            if (!kontakt) {
+                pokazBladPola('blad-kontakt', 'Podaj adres e-mail, żeby druga osoba mogła się odezwać.');
+                poprawnie = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kontakt)) {
+                pokazBladPola('blad-kontakt',
+                    'Podaj adres w formacie imie.nazwisko@student.uken.krakow.pl.');
+                poprawnie = false;
+            }
+
+            return poprawnie;
+        }
+
+        formularz.addEventListener('submit', function (zdarzenie) {
+            zdarzenie.preventDefault();
+            if (!waliduj()) {
+                const pierwszePole = formularz.querySelector('select:invalid, input:invalid');
+                if (pierwszePole) pierwszePole.focus();
+                return;
+            }
+            komunikatEl.innerHTML = '<div class="komunikat">Dane są poprawne. Zapis oferty do pliku ' +
+                'dodajemy do 16.12 — do tego czasu formularz pokazuje tylko walidację.</div>';
+            komunikatEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        [polePrzedmiot, poleObecna, poleSzukana].forEach(function (pole) {
+            pole.addEventListener('change', odswiezTermin);
+        });
+
+        dodajOpcje(poleObecna, GRUPY);
+        dodajOpcje(poleSzukana, GRUPY);
+
+        const idOferty = new URLSearchParams(window.location.search).get('oferta');
+
+        wczytajDane().then(function (dane) {
+            const przedmioty = [...new Set(dane.map(function (o) { return o.przedmiot; }))].sort();
+            dodajOpcje(polePrzedmiot, przedmioty);
+
+            if (!idOferty) return;
+
+            ofertaZrodlowa = dane.find(function (o) { return String(o.id) === String(idOferty); });
+            if (!ofertaZrodlowa) return;
+
+            polePrzedmiot.value = ofertaZrodlowa.przedmiot;
+            poleObecna.value = ofertaZrodlowa.grupa_obecna;
+            poleSzukana.value = ofertaZrodlowa.grupa_szukana;
+            odswiezTermin();
+        }).catch(function (blad) {
+            komunikatEl.innerHTML = '<p class="blad">' + bezpiecznie(blad.message) + '</p>';
+        });
+    </script>
+
+</body>
+</html>
