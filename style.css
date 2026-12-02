@@ -81,3 +81,52 @@ footer {
     padding: 20px;
     color: #666;
 }
+
+.filters {
+    margin-bottom: 30px;
+}
+
+.filters label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.filters input {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#lista-ofert {
+    margin-top: 20px;
+}
+
+#lista-ofert .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#lista-ofert .tile h3 {
+    overflow-wrap: anywhere;
+}
+
+.offer-button {
+    display: inline-block;
+    background-color: #222;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.offer-button:hover {
+    background-color: #444;
+}
+
